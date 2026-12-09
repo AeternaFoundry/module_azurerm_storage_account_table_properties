@@ -42,5 +42,15 @@ resource "azurerm_storage_account_table_properties" "storage_account_table_prope
       version               = minute_metrics.value.version
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
